@@ -1,0 +1,11 @@
+{
+  "id": "kakurenbo",
+  "name": "かくれんぼ",
+  "desc": "机の上の文房具の陰に隠れて、懐中電灯で探し合う。先に3点取ったほうの勝ち。",
+  "entry": "index.html",
+  "thumb": "thumb.png",
+  "opponents": ["local"],
+  "modes": [{ "id": "normal", "name": "かくれんぼ（先に3点）" }],
+  "usesEraser": true,
+  "players": 2
+}

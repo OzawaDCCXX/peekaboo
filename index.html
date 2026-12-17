@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>かくれんぼ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- 上の帯：点数・いまの段階・残り時間 -->
+    <header class="top">
+      <div class="score p1" id="score1"><span class="who">1P あか</span><span class="pts"></span></div>
+      <div class="center">
+        <h1 class="title">かくれんぼ</h1>
+        <p class="phase" id="phase"></p>
+        <p class="timer" id="timer"></p>
+      </div>
+      <div class="score p2" id="score2"><span class="who">2P あお</span><span class="pts"></span></div>
+    </header>
+
+    <!-- 遊び場 -->
+    <main class="stage" id="stage">
+      <canvas id="gl"></canvas>
+      <canvas id="fog"></canvas>
+      <div id="stick" class="stick" hidden><div class="knob"></div></div>
+      <div id="fx" class="fx"></div>
+      <div id="banner" class="banner"></div>
+
+      <!-- 交代の画面（相手に見せないために遊び場を隠す） -->
+      <div id="cover" class="cover" hidden>
+        <div class="card">
+          <p class="cover-big" id="coverBig"></p>
+          <p class="cover-text" id="coverText"></p>
+        </div>
+      </div>
+
+      <!-- 単独で開いたときの選択画面 -->
+      <section id="select" class="select" hidden>
+        <h2>けしゴムを えらぼう</h2>
+        <div class="pickers">
+          <div class="picker" data-p="0"><h3 class="p1">1P あか</h3><div class="list"></div></div>
+          <div class="picker" data-p="1"><h3 class="p2">2P あお</h3><div class="list"></div></div>
+        </div>
+        <details class="rules">
+          <summary>ルールを見る</summary>
+          <ul>
+            <li>かくれる番：鬼が見ていない間に、ふでばこの陰やノートの下へ自分のけしゴムを動かして隠れます。</li>
+            <li>さがす番：まっくらな机を懐中電灯で照らして探します。光の中に少しでも相手が見えたら「みーつけた！」で鬼の1点。時間まで逃げきったら隠れた人の1点。</li>
+            <li>隠れた人が歩いたところには消しカスが落ちます。鬼はそれを手がかりにできます。</li>
+            <li>大きいけしゴムははみ出しやすく、よく滑るけしゴムは足が速いです。</li>
+            <li>役を交代しながら、先に3点取ったほうの勝ちです。</li>
+            <li>うごかしかた：PCは矢印キーかWASD、スマホ・タブレットは遊び場を押したまま指をずらします。</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <!-- 下の帯：案内とボタン（ボタンは常に画面の下） -->
+    <footer class="bottom">
+      <p class="msg" id="msg"></p>
+      <div class="btns">
+        <a id="hubBtn" class="btn sub" hidden>入口にもどる</a>
+        <button type="button" id="subBtn" class="btn sub" hidden></button>
+        <button type="button" id="mainBtn" class="btn main"></button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="common/erasers.js?v=1"></script>
+  <script src="tune.js?v=1"></script>
+  <script src="sound.js?v=1"></script>
+  <script src="game.js?v=1"></script>
+</body>
+</html>
